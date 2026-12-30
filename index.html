@@ -45,13 +45,15 @@ const C=window.APP_CONFIG||{},NAME=C.APP_NAME||'Lumo',sb=!!(C.SUPABASE_URL&&C.SU
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CINE='https://v3-cinemeta.strem.io/manifest.json';
+const US_LIVE_TV='https://notr3kt.github.io/stremio-us-live-tv/manifest.json';
 const PID=(()=>{try{return localStorage.getItem('pid')||''}catch{return''}})(),PKR=/^(lib|hist|links|reuse|deflink|rate|seen|cols|cb|show|pos|gc)$/,sk=k=>PID&&PKR.test(k)?k+'@'+PID:k;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(sk(k)))??d}catch{return d}},set(k,v){try{localStorage.setItem(sk(k),JSON.stringify(v))}catch{}}};
 const profs=()=>{try{return JSON.parse(localStorage.getItem('profs'))||[]}catch{return[]}},saveProfs=l=>{try{localStorage.setItem('profs',JSON.stringify(l))}catch{}};
 const AU=(()=>{try{return JSON.parse(localStorage.getItem('au'))||{g:1,s:'',e:''}}catch{return{g:1,s:'',e:''}}})();
 function auFix(){if(AU.w&&!AU.s)AU.s='wide';delete AU.w;AU.s=AU.s||'';AU.e=AU.e||''}auFix();
 let MV=(()=>{try{const m=JSON.parse(localStorage.getItem('mv'));return Array.isArray(m)&&m.length===2?m:[null,null]}catch{return[null,null]}})();
-const S={user:null,token:null,urls:store.get('urls',[CINE]),addons:[],lib:store.get('lib',[]),hist:store.get('hist',[]),pref:store.get('pref',''),links:store.get('links',{}),reuse:store.get('reuse',[]),deflink:store.get('deflink',''),rate:store.get('rate',{}),seen:store.get('seen',{}),hw:store.get('hw',false),gc:store.get('gc',{}),cols:store.get('cols',{}),cb:store.get('cb',[]),show:store.get('show',[]),prof:store.get('prof',{n:'',b:'',a:'🎬'}),sk:store.get('sk',{id:'',tok:''}),off:store.get('off',{}),tm:store.get('tm',{k:''}),rel:store.get('rel',{}),names:store.get('names',{}),pos:store.get('pos',{}),px:store.get('px',{u:'',k:''}),pxh:store.get('pxh',{}),cs:store.get('cs',{s:1,c:'#ffffff',b:'rgba(0,0,0,.6)'})};
+const S={user:null,token:null,urls:store.get('urls',[CINE,US_LIVE_TV]),addons:[],lib:store.get('lib',[]),hist:store.get('hist',[]),pref:store.get('pref',''),links:store.get('links',{}),reuse:store.get('reuse',[]),deflink:store.get('deflink',''),rate:store.get('rate',{}),seen:store.get('seen',{}),hw:store.get('hw',false),gc:store.get('gc',{}),cols:store.get('cols',{}),cb:store.get('cb',[]),show:store.get('show',[]),prof:store.get('prof',{n:'',b:'',a:'🎬'}),sk:store.get('sk',{id:'',tok:''}),off:store.get('off',{}),tm:store.get('tm',{k:''}),rel:store.get('rel',{}),names:store.get('names',{}),pos:store.get('pos',{}),px:store.get('px',{u:'',k:''}),pxh:store.get('pxh',{}),cs:store.get('cs',{s:1,c:'#ffffff',b:'rgba(0,0,0,.6)'})};
+if(!S.urls.includes(US_LIVE_TV)){S.urls.push(US_LIVE_TV);store.set('urls',S.urls)}
 if(!S.px.u&&C.PROXY_URL)S.px.u=C.PROXY_URL;
 try{const la=localStorage.getItem('lumo-profile-avatar');if(la&&/^https:\/\//.test(la)&&(!S.prof.a||S.prof.a==='🎬')){S.prof.a=la;store.set('prof',S.prof)}}catch{}
 const APPLE=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)&&!!document.createElement('video').canPlayType('application/vnd.apple.mpegurl');let CUR=null,nxT=null,AC=null,SUBS=[],OWN=[],DBG=[],SID='',MVH=[],MVR=[],MVSLOT=0,SRAW='',SDOFF=0,REC={k:'',h:''},PARTY=null,SBC=null,BR=+(()=>{try{return localStorage.getItem('br')}catch{return 1}})()||1;
